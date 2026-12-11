@@ -11,3 +11,5 @@ export const schema = z.object({
                 message: 'Email is not valid',
         }),
 });
+
+export type Schema = z.infer<typeof schema>

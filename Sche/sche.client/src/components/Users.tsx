@@ -1,25 +1,31 @@
 import { useForm } from 'react-hook-form';
+import { Stack, TextField } from '@mui/material'
+import { schema } from '../types/schema';
+import type { Schema } from '../types/schema'
+import { zodResolver } from '@hookform/resolvers/zod'
 
 export function Users() {
     const { 
-        register, 
-        formState: {errors},
-        handleSubmit
-    } = useForm<{ email: string }>({ mode: 'all' });
+        register,
+    formState: {errors},
+ } = useForm<Schema>({ mode: 'all' ,
+        resolver: zodResolver(schema),
+    });
 
-    const onSubmit = () => {
-        console.log('submit');
-    };
-    return (
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <input 
-            {...register('email', {
-                required: { value: true, message: "The email is required"},
-                maxLength: { value: 10, message: 'Too many characters'}
-            })} 
-            placeholder='Email'
-            />
-            <p>{errors.email?.message}</p>
-        </form>
-    );
+    return <>
+    <Stack sx={{ gap: 2}}>
+        <TextField  
+            {...register('name')} 
+            label="Name" 
+            error={!!errors.name} 
+            helperText={errors.name?.message}
+        />
+        <TextField  
+            {...register('email')} 
+            label="Email" 
+            error={!!errors.email}
+            helperText={errors.email?.message}
+        />
+    </Stack>
+    </>;
 }
